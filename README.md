@@ -82,7 +82,7 @@ Run `08_gcp_taxi` manually for each month (01–07) and each taxi type (yellow, 
 This usually means either the **dataset** or the **table** doesn’t exist yet.
 
 1. **Check the dataset**  
-   In [BigQuery](https://console.cloud.google.com/bigquery), select project **project-defa41ee-ee8e-43cd-851** and look in the left panel for the dataset you use (e.g. **nyc_taxi_trips**).  
+   In [BigQuery](https://console.cloud.google.com/bigquery), select your **GCP project** and look in the left panel for the dataset you use (e.g. **nyc_taxi_trips**).  
    - If it’s missing: create a dataset with that ID in location **US** (Create dataset → choose location **US**).  
    - If you use a different name (e.g. **ny_taxi** from Terraform): use that name in your queries and in Kestra’s **GCP_DATASET** KV.
 
@@ -92,8 +92,8 @@ This usually means either the **dataset** or the **table** doesn’t exist yet.
 
 3. **Use the same project/dataset in queries**  
    In your SQL, use the **exact** project and dataset where the flow writes (same as **GCP_PROJECT_ID** and **GCP_DATASET** in Kestra KV), for example:  
-   `project-defa41ee-ee8e-43cd-851.nyc_taxi_trips.yellow_tripdata`  
-   (replace **nyc_taxi_trips** with your dataset if it’s different.)
+   `YOUR_PROJECT_ID.YOUR_DATASET.yellow_tripdata`  
+   (e.g. `my-gcp-project.nyc_taxi_trips.yellow_tripdata` — replace with your project and dataset.)
 
 ---
 
